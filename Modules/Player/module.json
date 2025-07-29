@@ -1,0 +1,11 @@
+{
+    "name": "Player",
+    "alias": "player",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Player\\Providers\\PlayerServiceProvider"
+    ],
+    "files": []
+}
