@@ -61,10 +61,16 @@
         ]
     },
     "extra": {
-        "laravel": {
-            "dont-discover": []
-        }
-    },
+  "laravel": {
+    "dont-discover": []
+  },
+  "merge-plugin": {
+    "include": [
+      "Modules/*/composer.json"
+    ]
+  }
+},
+
     "config": {
         "optimize-autoloader": true,
         "preferred-install": "dist",
@@ -75,6 +81,7 @@
             "wikimedia/composer-merge-plugin": true
         }
     },
+    
     "minimum-stability": "stable",
     "prefer-stable": true
 }

@@ -2,8 +2,9 @@
 
 namespace Modules\Player\Http\Controllers;
 
-use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Controller;
+use Modules\Player\Actions\CreatePlayerAction;
 
 class PlayerController extends Controller
 {
@@ -26,7 +27,22 @@ class PlayerController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request) {}
+     public function store(Request $request, CreatePlayerAction $action)
+    {
+        $validated = $request->validate([
+            'full_name' => 'required|string|max:255',
+            'dob' => 'required|date',
+            'gender' => 'required|in:male,female',
+            'position' => 'required|string|max:255',
+            'federation_id' => 'required|integer',
+            'club_id' => 'required|integer',
+        ]);
+
+        $player = $action->execute($validated);
+
+        return response()->json($player, 201);
+    }
+
 
     /**
      * Show the specified resource.

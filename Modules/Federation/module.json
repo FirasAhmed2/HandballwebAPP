@@ -1,0 +1,11 @@
+{
+    "name": "Federation",
+    "alias": "federation",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Federation\\Providers\\FederationServiceProvider"
+    ],
+    "files": []
+}

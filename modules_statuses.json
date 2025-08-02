@@ -1,3 +1,6 @@
 {
-    "Player": true
+    "Player": true,
+    "Federation": true,
+    "Club": true,
+    "Competition": true
 }

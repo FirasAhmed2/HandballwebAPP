@@ -7,5 +7,6 @@
     "providers": [
         "Modules\\Player\\Providers\\PlayerServiceProvider"
     ],
-    "files": []
+    "files": [],
+    "active": true
 }
