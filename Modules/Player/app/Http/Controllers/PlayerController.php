@@ -5,16 +5,20 @@ namespace Modules\Player\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\Player\Actions\CreatePlayerAction;
+use Illuminate\Support\Facades\DB;
+use Modules\Player\Models\Player;
 
 class PlayerController extends Controller
 {
+
+    public function index()
+{
+    return Player::all(); // paginate later
+}
     /**
      * Display a listing of the resource.
      */
-    public function index()
-    {
-        return view('player::index');
-    }
+    
 
     /**
      * Show the form for creating a new resource.
@@ -63,10 +67,48 @@ class PlayerController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, $id) {}
+    public function update(Request $request, Player $player)
+{
+    // Only allow update if not submitted to federation or competition
+    if (!in_array($player->status, ['draft', 'pending_confirmation'])) {
+        return response()->json(['error' => 'Cannot edit player after submission.'], 403);
+    }
+
+    $validated = $request->validate([
+        'full_name' => 'sometimes|string|max:255',
+        'dob' => 'sometimes|date',
+        'gender' => 'sometimes|in:male,female',
+        'position' => 'sometimes|string|max:255',
+        'club_id' => 'sometimes|integer',
+    ]);
+
+    DB::transaction(function () use ($player, $validated) {
+        if (isset($validated['club_id']) && $validated['club_id'] != $player->club_id) {
+            // Log club history
+            $player->clubHistory()->update(['is_current' => false]); // close current
+            $player->clubHistory()->create([
+                'club_id' => $validated['club_id'],
+                'start_date' => now(),
+                'is_current' => true,
+            ]);
+        }
+
+        $player->update($validated);
+    });
+
+    return response()->json($player);
+}
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy($id) {}
+    public function destroy(Player $player)
+{
+    if ($player->status !== 'pending_confirmation') {
+        return response()->json(['error' => 'Only pending_confirmation players can be deleted.'], 403);
+    }
+
+    $player->delete();
+    return response()->json(['message' => 'Player deleted']);
+}
 }

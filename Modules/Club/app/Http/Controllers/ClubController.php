@@ -10,6 +10,12 @@ class ClubController extends Controller
     /**
      * Display a listing of the resource.
      */
+    public function playerHistory($playerId)
+{
+    $history = \Modules\Club\Models\CreateClubHistories::where('player_id', $playerId)->with('club')->get();
+
+    return response()->json($history);
+}
     public function index()
     {
         return view('club::index');

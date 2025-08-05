@@ -12,7 +12,7 @@ class RegisterPlayerToCompetitionAction
             throw new \Exception('Player cannot be registered. Invalid status.');
         }
 
-        // Attach logic to competition, if needed
+        
 
         $player->update([
             'status' => 'pending_confirmation'

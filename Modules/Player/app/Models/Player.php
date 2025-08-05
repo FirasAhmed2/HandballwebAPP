@@ -21,6 +21,10 @@ class Player extends Model
         'federation_id',
         'club_id',
         'status',];
+    public function clubHistory()
+{
+    return $this->hasMany(\Modules\Club\Models\CreateClubHistories::class);
+}
 
     // protected static function newFactory(): PlayerFactory
     // {

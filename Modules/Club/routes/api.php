@@ -6,3 +6,5 @@ use Modules\Club\Http\Controllers\ClubController;
 Route::middleware(['auth:sanctum'])->prefix('v1')->group(function () {
     Route::apiResource('clubs', ClubController::class)->names('club');
 });
+
+Route::get('/players/{player}/history', [ClubController::class, 'playerHistory']);
