@@ -1,0 +1,30 @@
+{
+    "name": "nwidart/federation",
+    "description": "",
+    "authors": [
+        {
+            "name": "Nicolas Widart",
+            "email": "n.widart@gmail.com"
+        }
+    ],
+    "extra": {
+        "laravel": {
+            "providers": [],
+            "aliases": {
+
+            }
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Modules\\Federation\\": "app/",
+            "Modules\\Federation\\Database\\Factories\\": "database/factories/",
+            "Modules\\Federation\\Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Modules\\Federation\\Tests\\": "tests/"
+        }
+    }
+}
