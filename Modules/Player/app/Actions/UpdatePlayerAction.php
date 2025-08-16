@@ -35,5 +35,16 @@ class UpdatePlayerAction
 
         $player->update($validated);
         return $player;
+
+        if (isset($data['club_id']) && $player->club_id !== $data['club_id']) {
+            app(UpdatePlayerHistoryAction::class)->execute(
+                $player->id,
+                $data['club_id'],
+                $player->club_id
+            );
+        }
+
+        $player->update($data);
+        return $player;
     }
 }

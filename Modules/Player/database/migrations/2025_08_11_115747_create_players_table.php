@@ -11,18 +11,18 @@ return new class extends Migration
      */
     public function up(): void
     {
-       Schema::create('players', function (Blueprint $table) {
-    $table->id();
-    $table->string('full_name');
-    $table->date('dob');
-    $table->enum('gender', ['male', 'female', 'other']);
-    $table->string('position');
-    $table->enum('status', ['pending_confirmation', 'pending_approval', 'approved', 'rejected'])
-          ->default('pending_confirmation');
-    $table->foreignId('club_id')->constrained('clubs')->onDelete('cascade');
-    $table->foreignId('federation_id')->constrained('federations')->onDelete('cascade');
-    $table->timestamps();
-});
+        Schema::create('players', function (Blueprint $table) {
+            $table->id();
+            $table->string('full_name');
+            $table->date('dob');
+            $table->enum('gender', ['male', 'female', 'other']);
+            $table->string('position');
+            $table->enum('status', ['pending_confirmation', 'pending_approval', 'approved', 'rejected'])
+                ->default('pending_confirmation');
+            $table->foreignId('club_id')->constrained('clubs')->onDelete('cascade');
+            $table->foreignId('federation_id')->constrained('federations')->onDelete('cascade');
+            $table->timestamps();
+        });
     }
 
     /**

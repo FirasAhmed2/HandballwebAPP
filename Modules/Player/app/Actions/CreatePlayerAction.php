@@ -8,11 +8,11 @@ class CreatePlayerAction
 {
     public function execute(array $data): Player
     {
-        // Validate data (add more rules as needed)
+        // Validate data (add more rules in form request)
         $validated = validator($data, [
             'full_name' => 'required|string',
             'dob' => 'required|date',
-            'club_id' => 'required|exists:clubs,id',
+            'club_id' => 'required|exists:clubs,id',//TODO: add to form request
             'federation_id' => 'required|exists:federations,id'
         ])->validate();
 

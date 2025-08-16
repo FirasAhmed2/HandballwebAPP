@@ -3,14 +3,15 @@
 namespace Modules\Federation\Database\Seeders;
 
 use Illuminate\Database\Seeder;
+use Modules\Federation\Entities\Federation;
 
 class FederationDatabaseSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
-    public function run(): void
+    public function run()
     {
-        // $this->call([]);
+        Federation::factory()
+            ->count(5)
+            ->hasClubs(4) // Each federation has 4 clubs
+            ->create();
     }
 }

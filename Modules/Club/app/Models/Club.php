@@ -13,8 +13,5 @@ class Club extends Model
         return $this->belongsTo(\Modules\Federation\Entities\Federation::class);
     }
 
-    public function histories()
-    {
-        return $this->hasMany(ClubHistory::class);
-    }
+   //todo: current player relation, betweeen club and player, club has many players
 }

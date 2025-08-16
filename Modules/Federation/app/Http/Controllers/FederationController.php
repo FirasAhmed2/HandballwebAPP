@@ -19,10 +19,7 @@ class FederationController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-    public function create()
-    {
-        return view('federation::create');
-    }
+    
 
     /**
      * Store a newly created resource in storage.
@@ -41,26 +38,5 @@ class FederationController extends Controller
     /**
      * Show the specified resource.
      */
-    public function show($id)
-    {
-        return view('federation::show');
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit($id)
-    {
-        return view('federation::edit');
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, $id) {}
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy($id) {}
+    
 }

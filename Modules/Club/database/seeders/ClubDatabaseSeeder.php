@@ -3,14 +3,14 @@
 namespace Modules\Club\Database\Seeders;
 
 use Illuminate\Database\Seeder;
+use Modules\Club\Entities\Club;
 
 class ClubDatabaseSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
-    public function run(): void
+    public function run()
     {
-        // $this->call([]);
+        Club::factory()
+            ->count(20)
+            ->create();
     }
 }

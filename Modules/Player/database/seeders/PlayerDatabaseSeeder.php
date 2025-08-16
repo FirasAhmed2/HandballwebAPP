@@ -3,14 +3,15 @@
 namespace Modules\Player\Database\Seeders;
 
 use Illuminate\Database\Seeder;
+use Modules\Player\Entities\Player;
 
 class PlayerDatabaseSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
-    public function run(): void
+    public function run()
     {
-        // $this->call([]);
+        Player::factory()
+            ->count(50)
+            ->hasHistories(3) // Generates 3 history records per player
+            ->create();
     }
 }

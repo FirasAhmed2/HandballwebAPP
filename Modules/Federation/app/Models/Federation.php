@@ -24,12 +24,4 @@ class Federation extends Model
     }
 }
 
-class User extends Authenticatable
-{
-    use Notifiable;
 
-    public function routeNotificationForMail(): array|string
-    {
-        return $this->email; // create custom email field
-    }
-}

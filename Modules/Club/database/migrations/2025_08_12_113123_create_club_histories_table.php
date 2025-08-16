@@ -20,7 +20,8 @@ return new class extends Migration
             $table->boolean('is_current')->default(true);
             $table->timestamps();
 
-            $table->index(['player_id', 'is_current']);
+            $table->index(['player_id', 'is_current']); //change to timeline of club history
+            
         });
     }
 
